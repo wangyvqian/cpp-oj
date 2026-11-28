@@ -3,30 +3,33 @@ using namespace std;
 #define elif else if
 using i64 = long long;
 const int N=5e3+5;
-int n,a[N][N],vis[N][N],h,t;
+int n,a[N][N],vis[N][N];
 int px[]={0,1,0,-1},py[]={1,0,-1,0};
 struct node{
-    int x,y,cnt;
-}q[N];
+    int x=0,y=0,cnt=0;
+};
 void bfs(){
-    while(h<t){
-        int x=q[h].x,y=q[h].y,cnt=q[h].cnt;
+    deque<node> q;
+    q.push_front({1,1,0});
+    vis[1][1]=1;
+    while(!q.empty()){
+        int x=q.front().x,y=q.front().y,ci=q.front().cnt;
+        if(x==n&&y==n){
+            cout<<ci;
+            return;
+        }
+        q.pop_front();
         for(int i=0;i<4;i++){
             int nx=x+px[i],ny=y+py[i];
-            if(nx>=1&&nx<=n&&ny>=1&&ny<=n){
-                if(a[nx][ny]==a[x][y]&&cnt<vis[nx][ny]){
-                    q[t],x=nx,q[t].y=ny,q[t].cnt=cnt;
-                    vis[nx][ny]=cnt;
-                    t++;
-                }
-                elif(a[nx][ny]!=a[x][y]&&cnt+1<vis[nx][ny]){
-                    q[t],x=nx,q[t].y=ny,q[t].cnt=cnt;
-                    vis[nx][ny]=cnt+1;
-                    t++;
-                }
+            if(nx>=1&&nx<=n&&ny>=1&&ny<=n&&a[nx][ny]==a[x][y]&&vis[nx][ny]==0){
+                q.push_front({nx,ny,ci});
+                vis[nx][ny]=1;
+            }
+            if(nx>=1&&nx<=n&&ny>=1&&ny<=n&&a[nx][ny]!=a[x][y]&&vis[nx][ny]==0){
+                q.push_back({nx,ny,ci+1});
+                vis[nx][ny]=1;
             }
         }
-        h++;
     }
 }
 int main() {
@@ -38,11 +41,9 @@ int main() {
             char c;
             cin>>c;
             a[i][j]=c-'0';
-            vis[i][j]=1e9;
+            vis[i][j]=0;
         }
     }
-    vis[1][1]=0;
     bfs();
-    cout<<vis[n][n];
     return 0;
 }
