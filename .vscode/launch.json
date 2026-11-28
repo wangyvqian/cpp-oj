@@ -8,7 +8,7 @@
             "name": "C++ (GDB/LLDB)",
             "type": "cppdbg",
             "request": "launch",
-            "program": "${fileDirname}\\${fileBasenameNoExtension}.exe",
+            "program": "${fileDirname}\\dbg_${fileBasenameNoExtension}.exe",
             "args": [],
             "stopAtEntry": false,
             "cwd": "${fileDirname}",
@@ -16,11 +16,15 @@
             "externalConsole": false,
             "MIMode": "gdb",
             "miDebuggerPath": "C:\\msys64\\ucrt64\\bin\\gdb.exe",
-            "preLaunchTask": "C/C++: g++.exe build active file",
+            "preLaunchTask": "debug build: current file",
             "linux": {
-                "program": "${workspaceFolder}/build/${fileBasenameNoExtension}",
+                "program": "${workspaceFolder}/build/dbg_${fileBasenameNoExtension}",
+                "cwd": "${workspaceFolder}",
                 "miDebuggerPath": "/usr/bin/gdb"
-            }
+            },
+            "setupCommands": [
+                { "description": "Enable pretty-printing", "text": "-enable-pretty-printing", "ignoreFailures": true }
+            ]
         }
     ]
 }

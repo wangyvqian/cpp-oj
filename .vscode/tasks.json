@@ -11,34 +11,65 @@
                 "-O2",
                 "-Wall",
                 "-Wextra",
+                "-fno-omit-frame-pointer",
                 "-g",
                 "${file}",
                 "-o",
                 "${workspaceFolder}/build/${fileBasenameNoExtension}"
             ],
-            "options": {
-                "cwd": "${workspaceFolder}"
-            },
+            "options": { "cwd": "${workspaceFolder}" },
             "problemMatcher": ["$gcc"],
-            "group": {
-                "kind": "build",
-                "isDefault": true
-            },
+            "group": { "kind": "build", "isDefault": true },
             "windows": {
                 "command": "C:\\msys64\\ucrt64\\bin\\g++.exe",
                 "args": [
                     "-fdiagnostics-color=always",
                     "-std=c++26",
+                    "-O2",
                     "-g",
                     "${file}",
                     "-o",
                     "${fileDirname}\\${fileBasenameNoExtension}.exe"
                 ],
-                "options": {
-                    "cwd": "${fileDirname}"
-                }
+                "options": { "cwd": "${fileDirname}" }
             },
-            "detail": "Windows: MSYS2 g++ 输出 .exe 到源文件目录；Linux/WSL: g++ 输出到 build/"
+            "detail": "评测用：-O2 优化（与线上判题一致，可测 TLE）。调试请用 debug 任务。"
+        },
+        {
+            "label": "debug build: current file",
+            "type": "process",
+            "command": "g++",
+            "args": [
+                "-fdiagnostics-color=always",
+                "-std=c++23",
+                "-O0",
+                "-g3",
+                "-fno-omit-frame-pointer",
+                "-Wall",
+                "-Wextra",
+                "${file}",
+                "-o",
+                "${workspaceFolder}/build/dbg_${fileBasenameNoExtension}"
+            ],
+            "options": { "cwd": "${workspaceFolder}" },
+            "problemMatcher": ["$gcc"],
+            "windows": {
+                "command": "C:\\msys64\\ucrt64\\bin\\g++.exe",
+                "args": [
+                    "-fdiagnostics-color=always",
+                    "-std=c++26",
+                    "-O0",
+                    "-g3",
+                    "-fno-omit-frame-pointer",
+                    "-Wall",
+                    "-Wextra",
+                    "${file}",
+                    "-o",
+                    "${fileDirname}\\dbg_${fileBasenameNoExtension}.exe"
+                ],
+                "options": { "cwd": "${fileDirname}" }
+            },
+            "detail": "调试专用：-O0 -g3，断点准确、变量可见。"
         }
     ]
 }
