@@ -1,49 +1,62 @@
-#include <bits/stdc++.h>
+#include <cstdio>
+#include <cstring>
+#include <vector>
 using namespace std;
-#define elif else if
-using i64 = long long;
-const int N=5e3+5;
-int n,a[N][N],vis[N][N];
-int px[]={0,1,0,-1},py[]={1,0,-1,0};
-struct node{
-    int x=0,y=0,cnt=0;
-};
-void bfs(){
-    deque<node> q;
-    q.push_front({1,1,0});
-    vis[1][1]=1;
-    while(!q.empty()){
-        int x=q.front().x,y=q.front().y,ci=q.front().cnt;
-        if(x==n&&y==n){
-            cout<<ci;
-            return;
-        }
-        q.pop_front();
-        for(int i=0;i<4;i++){
-            int nx=x+px[i],ny=y+py[i];
-            if(nx>=1&&nx<=n&&ny>=1&&ny<=n&&a[nx][ny]==a[x][y]&&vis[nx][ny]==0){
-                q.push_front({nx,ny,ci});
-                vis[nx][ny]=1;
-            }
-            if(nx>=1&&nx<=n&&ny>=1&&ny<=n&&a[nx][ny]!=a[x][y]&&vis[nx][ny]==0){
-                q.push_back({nx,ny,ci+1});
-                vis[nx][ny]=1;
-            }
-        }
+const int MAXN = 5005, S = MAXN + 2;
+static unsigned char g[S * S];                      /* 25MB */
+static unsigned long long vis[(S * S) / 64 + 2];    /* 3MB 位图 */
+static inline bool getv(int i){ return (vis[i >> 6] >> (i & 63)) & 1ULL; }
+static inline void setv(int i){ vis[i >> 6] |= 1ULL << (i & 63); }
+
+int main(){
+    int n;
+    if(scanf("%d", &n) != 1) return 0;
+    static char line[MAXN + 4];
+    for(int i = 1; i <= n; i++){
+        if(scanf("%s", line) != 1) return 0;
+        memcpy(g + i * S + 1, line, n);
     }
-}
-int main() {
-    ios::sync_with_stdio(false);
-    cin.tie(nullptr);
-    cin>>n;
-    for(int i=1;i<=n;i++){
-        for(int j=1;j<=n;j++){
-            char c;
-            cin>>c;
-            a[i][j]=c-'0';
-            vis[i][j]=0;
+    memset(g, 0xFF, S);
+    memset(g + (n + 1) * S, 0xFF, S);
+    for(int i = 1; i <= n; i++){ g[i * S] = 0xFF; g[i * S + n + 1] = 0xFF; }
+
+    const int st = S + 1, ed = n * S + n;
+    if(st == ed){ puts("0"); return 0; }
+
+    vector<int> cur, nxt, stk;
+    cur.reserve(1024); nxt.reserve(1024); stk.reserve(1024);
+    cur.push_back(st);
+    int ans = 0;
+
+    while(!cur.empty()){
+        size_t w = 0;
+        for(size_t i = 0; i < cur.size(); i++)
+            if(!getv(cur[i])){ setv(cur[i]); cur[w++] = cur[i]; }
+        cur.resize(w);
+        if(cur.empty()) break;
+
+        nxt.clear();
+        bool edNext = false;
+        for(size_t i = 0; i < cur.size(); i++){
+            stk.clear();
+            stk.push_back(cur[i]);
+            while(!stk.empty()){
+                int c = stk.back(); stk.pop_back();
+                unsigned char col = g[c];
+                int nb[4] = { c - 1, c + 1, c - S, c + S };
+                for(int k = 0; k < 4; k++){
+                    int v = nb[k];
+                    if(g[v] == 0xFF || getv(v)) continue;
+                    if(g[v] == col){ setv(v); stk.push_back(v); }
+                    else { if(v == ed) edNext = true; nxt.push_back(v); }
+                }
+            }
         }
+        if(getv(ed)){ printf("%d\n", ans); return 0; }
+        if(edNext){ printf("%d\n", ans + 1); return 0; }
+        cur.swap(nxt);
+        ans++;
     }
-    bfs();
+    puts("-1");
     return 0;
 }
