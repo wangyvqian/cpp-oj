@@ -20,3 +20,7 @@ f3-netcut/
 !.vscode/launch.json
 !.vscode/c_cpp_properties.json
 !.vscode/settings.json
+
+# Linux/WSL 构建产物（build/.gitkeep 保留目录）
+build/*
+!build/.gitkeep

@@ -2,28 +2,43 @@
     "version": "2.0.0",
     "tasks": [
         {
-            "type": "cppbuild",
             "label": "C/C++: g++.exe build active file",
-            "command": "C:\\msys64\\ucrt64\\bin\\g++.exe",
+            "type": "process",
+            "command": "g++",
             "args": [
                 "-fdiagnostics-color=always",
-                "-std=c++26",
+                "-std=c++23",
+                "-O2",
+                "-Wall",
+                "-Wextra",
                 "-g",
                 "${file}",
                 "-o",
-                "${fileDirname}\\${fileBasenameNoExtension}.exe"
+                "${workspaceFolder}/build/${fileBasenameNoExtension}"
             ],
             "options": {
-                "cwd": "${fileDirname}"
+                "cwd": "${workspaceFolder}"
             },
-            "problemMatcher": [
-                "$gcc"
-            ],
+            "problemMatcher": ["$gcc"],
             "group": {
                 "kind": "build",
                 "isDefault": true
             },
-            "detail": "Build active C++ file with MSYS2 g++."
+            "windows": {
+                "command": "C:\\msys64\\ucrt64\\bin\\g++.exe",
+                "args": [
+                    "-fdiagnostics-color=always",
+                    "-std=c++26",
+                    "-g",
+                    "${file}",
+                    "-o",
+                    "${fileDirname}\\${fileBasenameNoExtension}.exe"
+                ],
+                "options": {
+                    "cwd": "${fileDirname}"
+                }
+            },
+            "detail": "Windows: MSYS2 g++ 输出 .exe 到源文件目录；Linux/WSL: g++ 输出到 build/"
         }
     ]
 }
